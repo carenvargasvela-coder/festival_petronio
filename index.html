@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Festival de Música del Pacífico Petronio Álvarez" />
+  <title>Festival Petronio Álvarez</title>
+  <style>
+  /* ====== RESET & BASE ====== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root{
+    --c-yellow:#FECD2C;
+    --c-red:#FF7B8F;
+    --c-green:#06D6A0;
+    --c-blue:#7B8CFF;
+    --c-ink:#000000;
+    --c-paper:#F5F0E8;
+    --radius:28px;
+    --maxw:1200px;
+  }
+
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background:#000; color:#000;
+  }
+
+  .card{
+    border-radius: var(--radius);
+    overflow:hidden;
+    background:#fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.22);
+  }
+
+  /* ====== HEADER ====== */
+  .site-header{
+    background: var(--c-paper);
+    margin: 1rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  }
+
+  .header-container{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display:flex; align-items:center; gap:1.5rem; justify-content:space-between;
+  }
+
+  .logo img{height:48px; width:auto; display:block;}
+
+  .main-nav{display:flex; gap:2.5rem; justify-content:center; flex:1;}
+  .main-nav a{
+    text-decoration:none; color:#000; font-weight:700;
+    background:rgba(255,255,255,0.4); padding:.6rem 1.2rem; border-radius:18px;
+    transition:.2s ease; font-size: 0.95rem;
+  }
+  .main-nav a:hover{ background: var(--c-yellow); transform: translateY(-2px); }
+
+  .btn-galeria{
+    background: var(--c-red); border:0; color:#000; font-weight:800;
+    padding:.8rem 1.4rem; border-radius:24px; cursor:pointer; transition:.2s ease;
+    font-size: 0.95rem;
+  }
+  .btn-galeria:hover{ background:#EF476F; transform:scale(1.04); }
+
+  /* ====== HERO ====== */
+  .hero-section{ max-width: var(--maxw); margin: 1rem auto 0; padding: 0 1rem 1rem; }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 2.2fr 0.5fr 2.5fr 0.5fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    height: 380px;
+  }
+
+  /* cuadro amarillo con logo */
+  .hero-logo{
+    display:flex; align-items:center; justify-content:center; background: var(--c-yellow);
+    padding: 2rem;
+  }
+  .hero-logo-inner{
+    text-align:center;
+  }
+  .hero-logo img{ 
+    width: 100%; 
+    height: auto; 
+    max-width: 320px;
+    max-height: 300px;
+    object-fit: contain;
+  }
+  /* mensaje dinámico */
+  #welcome-message{
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* columna de círculos */
+  .color-circles{ 
+    display:flex; 
+    flex-direction:column; 
+    gap:1.4rem; 
+    align-items:center; 
+    justify-content:center;
+    padding: 1.5rem 0;
+  }
+  .circle{ width:75px; height:75px; border-radius:50%; }
+  .circle-red{ background: var(--c-red); }
+  .circle-blue{ background: var(--c-blue); }
+  .circle-yellow{ background: var(--c-yellow); }
+
+  /* foto músicos con rótulo */
+  .hero-image{ 
+    position:relative; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    overflow: hidden;
+  }
+  .hero-image img{ 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    display:block;
+  }
+  .image-label{
+    position:absolute; top:16px; left:16px;
+    background: rgba(0,0,0,.8); color: var(--c-yellow);
+    padding:.5rem 1rem; border-radius:14px; font-weight:800; letter-spacing:.8px;
+    font-size: 1rem;
+  }
+
+  /* selector EN/ES */
+  .language-selector{
+    display:flex; align-items:center; justify-content:center;
+    background: var(--c-green);
+  }
+  .lang-btn{
+    background:#000; color:#fff; border:0; font-weight:800; 
+    padding:.9rem 1.5rem; border-radius:22px;
+    cursor:pointer; transition:.2s ease;
+    font-size: 1rem; letter-spacing: .5px;
+  }
+  .lang-btn:hover{ transform:scale(1.00); }
+
+  /* ====== CUATRO TARJETAS ====== */
+  .main-sections{ max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+  .sections-grid{
+    display:grid; gap:1.5rem; margin-top: 1.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    height: 200px;
+  }
+  .section-card{ 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    text-decoration:none; 
+    transition:.2s; 
+    padding: 1.5rem;
+  }
+  .section-card h2{ 
+    color:#000; 
+    font-size:1.2rem; 
+    letter-spacing:1px; 
+    font-weight:900; 
+    text-align: center;
+    line-height: 1.2;
+  }
+  .section-card:hover{ transform: translateY(-8px); box-shadow: 0 16px 32px rgba(0,0,0,.3); }
+
+  .card-white{ background: var(--c-paper); }
+  .card-red{ background: var(--c-red); }
+  .card-green{ background: var(--c-green); }
+  .card-purple{ background: var(--c-blue); }
+
+  /* ====== (original) DOS IMÁGENES GRANDES ====== */
+  .images-section{ 
+    max-width: var(--maxw); 
+    margin: 1.5rem auto 2rem; 
+    padding: 0 1rem; 
+  }
+
+  /* lo dejamos por compatibilidad, pero ahora usamos .slider */
+  .images-grid{ 
+    display:grid; 
+    gap:1.5rem; 
+    grid-template-columns: 1fr 2.5fr;
+    height: 400px;
+  }
+  .large-image{ 
+    overflow: hidden;
+  }
+  .large-image img{ 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    display:block;
+  }
+
+  /* ====== FOOTER ====== */
+  .site-footer{ 
+    color:#ccc; 
+    text-align:center; 
+    padding: 2.5rem 1rem; 
+    font-size: 0.9rem;
+  }
+
+  /* ====== MENÚ DESPLEGABLE ====== */
+  .has-dropdown{
+    position:relative;
+    display:inline-block;
+  }
+  .dropdown-menu{
+    position:absolute;
+    top: 110%;
+    left:0;
+    background:#fff;
+    padding:.5rem 0;
+    border-radius:12px;
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+    display:none;
+    min-width:180px;
+    z-index:100;
+  }
+  .dropdown-menu a{
+    display:block;
+    padding:.5rem 1rem;
+    text-decoration:none;
+    color:#000;
+    font-size:.9rem;
+  }
+  .dropdown-menu a:hover{
+    background:var(--c-yellow);
+  }
+
+  /* ====== SLIDER ====== */
+  .slider{
+    position:relative;
+    overflow:hidden;
+  }
+  .slide{
+    display:none;
+  }
+  .slide.active{
+    display:block;
+  }
+  .slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .slider-controls{
+    position:absolute;
+    bottom:1rem;
+    right:1rem;
+    display:flex;
+    gap:.5rem;
+  }
+  .slider-controls button{
+    border:none;
+    padding:.4rem .7rem;
+    border-radius:999px;
+    font-weight:700;
+    cursor:pointer;
+    background:rgba(0,0,0,.7);
+    color:#fff;
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 1200px){
+    .hero-grid{ 
+      grid-template-columns: 2fr 0.4fr 2.2fr 0.4fr; 
+      height: 350px;
+    }
+    .sections-grid{ grid-template-columns: repeat(2, 1fr); height: auto; }
+    .section-card{ min-height: 160px; }
+    .images-grid{ 
+      grid-template-columns: 1fr 2fr; 
+      height: 350px;
+    }
+  }
+  @media (max-width: 768px){
+    .site-header{ margin:.5rem; border-radius: 18px; }
+    .header-container{ flex-direction:column; gap:.8rem; padding: 1rem; }
+    .main-nav{ flex-wrap:wrap; gap:.8rem; }
+    .hero-grid{ 
+      grid-template-columns: 1fr; 
+      height: auto;
+      gap: 1rem;
+    }
+    .hero-logo{ height: 280px; padding: 1.5rem; }
+    .hero-image{ height: 280px; }
+    .language-selector{ height: 120px; }
+    .color-circles{ 
+      flex-direction:row; 
+      padding: 1rem;
+      height: 120px;
+    }
+    .circle{ width: 65px; height: 65px; }
+    .sections-grid{ 
+      grid-template-columns: 1fr; 
+      gap: 1 rem;
+      height: auto;
+    }
+    .section-card{ min-height: 140px; padding: 1rem; }
+    .images-grid{ 
+      grid-template-columns: 1fr; 
+      height: auto;
+      gap: 1rem;
+    }
+    .large-image{ height: 300px; }
+  }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo">
+        <img src="images/logo.png" alt="Logo Festival Petronio Álvarez" />
+      </div>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#historia">Historia</a>
+
+        <!-- Programación como MENÚ DESPLEGABLE -->
+        <div class="nav-item has-dropdown">
+          <a href="#programacion" id="link-programacion">Programación</a>
+          <div class="dropdown-menu" id="menu-programacion">
+            <a href="#musica">Conciertos</a>
+            <a href="#gastronomia">Muestras gastronómicas</a>
+            <a href="#moda">Desfiles y ferias</a>
+          </div>
+        </div>
+
+        <a href="#galeria">Galería</a>
+      </nav>
+
+      <button class="btn-galeria" aria-current="page">Galería</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section" id="inicio">
+    <div class="hero-grid">
+      <!-- Logo grande (cuadro amarillo) + mensaje -->
+      <div class="hero-logo card">
+        <div class="hero-logo-inner">
+          <img src="images/logo-festival.png" alt="XXI Festival de Música del Pacífico Petronio Álvarez" />
+          <p id="welcome-message"></p>
+        </div>
+      </div>
+
+      <!-- Círculos de color -->
+      <div class="color-circles">
+        <span class="circle circle-red" aria-hidden="true"></span>
+        <span class="circle circle-blue" aria-hidden="true"></span>
+        <span class="circle circle-yellow" aria-hidden="true"></span>
+      </div>
+
+      <!-- Foto músicos -->
+      <figure class="hero-image card">
+        <img src="images/musicos.png" alt="Músicos del Pacífico en tarima" />
+        <figcaption class="image-label">PACÍFICO</figcaption>
+      </figure>
+
+      <!-- Selector EN/ES -->
+      <div class="language-selector card">
+        <button type="button" class="lang-btn" aria-label="Cambiar idioma">EN/ES</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUATRO TARJETAS -->
+  <section class="main-sections">
+    <div class="sections-grid">
+      <a href="#musica" class="section-card card card-white"><h2>MÚSICA</h2></a>
+      <a href="#gastronomia" class="section-card card card-red"><h2>GASTRONOMÍA</h2></a>
+      <a href="#moda" class="section-card card card-green"><h2>MODA<br>ARTESANÍA</h2></a>
+      <a href="#historia" class="section-card card card-purple"><h2>HISTORIA</h2></a>
+    </div>
+  </section>
+
+  <!-- GALERÍA CON SLIDER -->
+  <section class="images-section" id="galeria">
+    <div class="slider card">
+      <figure class="slide active">
+        <img src="images/cantantes.png" alt="Cantantes del festival" />
+      </figure>
+      <figure class="slide">
+        <img src="images/gastronomia.png" alt="Gastronomía del Pacífico" />
+      </figure>
+
+      <div class="slider-controls">
+        <button type="button" id="prev-slide" aria-label="Imagen anterior">◀</button>
+        <button type="button" id="next-slide" aria-label="Imagen siguiente">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Festival Petronio Álvarez | Desarrollado por Caren Vargas Vela - UNAD</p>
+  </footer>
+
+  <!-- AQUÍ INCLUYES EL ARCHIVO JS EXTERNO -->
+  <script src="script.js"></script>
+</body>
+</html>
